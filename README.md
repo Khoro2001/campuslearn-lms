@@ -4,7 +4,7 @@
 
 It is built as small services: a React frontend, an authentication service and a course service in Node.js, all sharing one SQL Server database. The database rules (unique emails and course codes, valid roles, course levels and enrolment states, foreign keys between users, courses, topics and enrolments) live in the schema itself.
 
-🔗 **Live demo:** https://khoro2001.github.io/campuslearn-web-appliction/
+🔗 **Live demo:** https://khoro2001.github.io/campuslearn-lms/
 
 The live demo runs the real frontend in your browser against a copy of the seed data, so you can sign in as a student, lecturer or administrator and try everything. Changes stay in your browser.
 
@@ -50,7 +50,7 @@ Browser ──► nginx (frontend) ──┬──► auth-service   :3001  /api
 ## Folder structure
 
 ```
-campuslearn-web-appliction/
+campuslearn-lms/
 ├── frontend/                  # React app
 │   ├── src/
 │   │   ├── pages/             # Login, StudentHome, LecturerHome, AdminHome, CourseDetail
