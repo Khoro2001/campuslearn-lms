@@ -1,0 +1,997 @@
+{
+ "Users": [
+  {
+   "Email": "admin@campuslearn.com",
+   "Role": "Admin",
+   "FirstName": "System",
+   "LastName": "Administrator",
+   "Bio": "CampusLearn System Administrator",
+   "Department": "IT Department",
+   "Id": 1
+  },
+  {
+   "Email": "dr.smith@campuslearn.com",
+   "Role": "Lecturer",
+   "FirstName": "John",
+   "LastName": "Smith",
+   "Bio": "PhD in Computer Science, specializing in Artificial Intelligence and Machine Learning. 15 years of teaching experience.",
+   "Department": "Computer Science",
+   "Id": 2
+  },
+  {
+   "Email": "dr.johnson@campuslearn.com",
+   "Role": "Lecturer",
+   "FirstName": "Sarah",
+   "LastName": "Johnson",
+   "Bio": "PhD in Software Engineering, expert in web development and software architecture. Published author of several programming textbooks.",
+   "Department": "Computer Science",
+   "Id": 3
+  },
+  {
+   "Email": "dr.williams@campuslearn.com",
+   "Role": "Lecturer",
+   "FirstName": "Michael",
+   "LastName": "Williams",
+   "Bio": "PhD in Data Science, specializing in big data analytics and database systems. Industry experience with Fortune 500 companies.",
+   "Department": "Computer Science",
+   "Id": 4
+  },
+  {
+   "Email": "dr.brown@campuslearn.com",
+   "Role": "Lecturer",
+   "FirstName": "Emily",
+   "LastName": "Brown",
+   "Bio": "PhD in Cybersecurity, expert in network security and ethical hacking. Certified CISSP and CEH instructor.",
+   "Department": "Computer Science",
+   "Id": 5
+  },
+  {
+   "Email": "alice.wong@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Alice",
+   "LastName": "Wong",
+   "StudentId": "CS2021001",
+   "Department": "Computer Science",
+   "Id": 6
+  },
+  {
+   "Email": "bob.chen@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Bob",
+   "LastName": "Chen",
+   "StudentId": "CS2021002",
+   "Department": "Computer Science",
+   "Id": 7
+  },
+  {
+   "Email": "carol.davis@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Carol",
+   "LastName": "Davis",
+   "StudentId": "CS2021003",
+   "Department": "Computer Science",
+   "Id": 8
+  },
+  {
+   "Email": "david.miller@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "David",
+   "LastName": "Miller",
+   "StudentId": "CS2021004",
+   "Department": "Computer Science",
+   "Id": 9
+  },
+  {
+   "Email": "emma.garcia@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Emma",
+   "LastName": "Garcia",
+   "StudentId": "CS2021005",
+   "Department": "Computer Science",
+   "Id": 10
+  },
+  {
+   "Email": "frank.taylor@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Frank",
+   "LastName": "Taylor",
+   "StudentId": "CS2021006",
+   "Department": "Computer Science",
+   "Id": 11
+  },
+  {
+   "Email": "grace.lee@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Grace",
+   "LastName": "Lee",
+   "StudentId": "CS2021007",
+   "Department": "Computer Science",
+   "Id": 12
+  },
+  {
+   "Email": "henry.wilson@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Henry",
+   "LastName": "Wilson",
+   "StudentId": "CS2021008",
+   "Department": "Computer Science",
+   "Id": 13
+  },
+  {
+   "Email": "ivy.martinez@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Ivy",
+   "LastName": "Martinez",
+   "StudentId": "CS2021009",
+   "Department": "Computer Science",
+   "Id": 14
+  },
+  {
+   "Email": "jack.anderson@campuslearn.com",
+   "Role": "Student",
+   "FirstName": "Jack",
+   "LastName": "Anderson",
+   "StudentId": "CS2021010",
+   "Department": "Computer Science",
+   "Id": 15
+  }
+ ],
+ "Courses": [
+  {
+   "Title": "Introduction to Programming",
+   "Description": "Fundamental concepts of programming using Python. Covers variables, control structures, functions, and basic data structures. No prior programming experience required.",
+   "CourseCode": "CS101",
+   "LecturerId": 2,
+   "Department": "Computer Science",
+   "Credits": 3,
+   "Level": "Undergraduate",
+   "MaxStudents": 60,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Tue, Thu 14:00-15:30",
+   "Location": "Room 101",
+   "Syllabus": "Topics include: Python basics, control flow, functions, lists, dictionaries, file I/O, and basic algorithms.",
+   "Id": 1
+  },
+  {
+   "Title": "Data Structures and Algorithms",
+   "Description": "Study of fundamental data structures and algorithms. Includes arrays, linked lists, stacks, queues, trees, graphs, sorting, and searching algorithms.",
+   "CourseCode": "CS201",
+   "LecturerId": 2,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 50,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Mon, Wed, Fri 10:00-11:30",
+   "Location": "Room 205",
+   "Syllabus": "Topics include: Big O notation, arrays, linked lists, stacks, queues, trees, graphs, sorting algorithms, searching algorithms, and dynamic programming.",
+   "Id": 2
+  },
+  {
+   "Title": "Web Development",
+   "Description": "Full-stack web development using HTML, CSS, JavaScript, React, and Node.js. Covers both frontend and backend development.",
+   "CourseCode": "CS202",
+   "LecturerId": 3,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 45,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Tue, Thu 16:00-17:30",
+   "Location": "Lab 301",
+   "Syllabus": "Topics include: HTML5, CSS3, JavaScript, React, Node.js, Express, MongoDB, REST APIs, and deployment.",
+   "Id": 3
+  },
+  {
+   "Title": "Database Systems",
+   "Description": "Database design, implementation, and management. Covers relational databases, SQL, normalization, and transaction management.",
+   "CourseCode": "CS301",
+   "LecturerId": 4,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 40,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Mon, Wed 13:00-14:30",
+   "Location": "Room 150",
+   "Syllabus": "Topics include: Entity-relationship modeling, relational algebra, SQL, database design, normalization, transactions, and NoSQL databases.",
+   "Id": 4
+  },
+  {
+   "Title": "Artificial Intelligence",
+   "Description": "Introduction to artificial intelligence concepts including search algorithms, knowledge representation, machine learning, and neural networks.",
+   "CourseCode": "CS401",
+   "LecturerId": 2,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 35,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Tue, Thu 10:00-11:30",
+   "Location": "Room 250",
+   "Syllabus": "Topics include: Problem-solving, search algorithms, knowledge representation, machine learning, neural networks, natural language processing, and computer vision.",
+   "Id": 5
+  },
+  {
+   "Title": "Cybersecurity Fundamentals",
+   "Description": "Introduction to cybersecurity principles, threats, and defenses. Covers network security, cryptography, and ethical hacking.",
+   "CourseCode": "CS302",
+   "LecturerId": 5,
+   "Department": "Computer Science",
+   "Credits": 3,
+   "Level": "Undergraduate",
+   "MaxStudents": 40,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Mon, Wed 15:00-16:30",
+   "Location": "Room 175",
+   "Syllabus": "Topics include: security fundamentals, cryptography, network security, access control, malware, and ethical hacking.",
+   "Id": 6
+  },
+  {
+   "Title": "Software Engineering",
+   "Description": "Software development lifecycle, design patterns, testing, and project management. Focus on building scalable and maintainable software.",
+   "CourseCode": "CS303",
+   "LecturerId": 3,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 45,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Tue, Thu 13:00-14:30",
+   "Location": "Room 200",
+   "Syllabus": "Topics include: software lifecycle, requirements analysis, design patterns, testing methodologies, version control, and project management.",
+   "Id": 7
+  },
+  {
+   "Title": "Machine Learning",
+   "Description": "Advanced machine learning concepts and algorithms. Covers supervised and unsupervised learning, deep learning, and practical applications.",
+   "CourseCode": "CS402",
+   "LecturerId": 2,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 30,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Mon, Wed 14:00-15:30",
+   "Location": "Room 300",
+   "Syllabus": "Topics include: linear regression, logistic regression, decision trees, random forests, SVM, neural networks, deep learning, and model evaluation.",
+   "Id": 8
+  },
+  {
+   "Title": "Computer Networks",
+   "Description": "Study of computer network architectures, protocols, and technologies. Covers OSI model, TCP/IP, routing, and network security.",
+   "CourseCode": "CS304",
+   "LecturerId": 4,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 40,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Tue, Thu 15:00-16:30",
+   "Location": "Room 180",
+   "Syllabus": "Topics include: OSI model, TCP/IP protocols, routing algorithms, network security, wireless networks, and network programming.",
+   "Id": 9
+  },
+  {
+   "Title": "Operating Systems",
+   "Description": "Operating system concepts including process management, memory management, file systems, and device drivers.",
+   "CourseCode": "CS305",
+   "LecturerId": 4,
+   "Department": "Computer Science",
+   "Credits": 4,
+   "Level": "Undergraduate",
+   "MaxStudents": 40,
+   "StartDate": "2026-01-15",
+   "EndDate": "2026-05-15",
+   "Schedule": "Mon, Wed 11:00-12:30",
+   "Location": "Room 220",
+   "Syllabus": "Topics include: processes and threads, CPU scheduling, memory management, file systems, I/O systems, and security.",
+   "Id": 10
+  }
+ ],
+ "Enrollments": [
+  {
+   "StudentId": 6,
+   "CourseId": 1,
+   "Status": "Active",
+   "Attendance": 95.0,
+   "Id": 1
+  },
+  {
+   "StudentId": 7,
+   "CourseId": 1,
+   "Status": "Active",
+   "Attendance": 88.0,
+   "Id": 2
+  },
+  {
+   "StudentId": 8,
+   "CourseId": 1,
+   "Status": "Active",
+   "Attendance": 92.0,
+   "Id": 3
+  },
+  {
+   "StudentId": 9,
+   "CourseId": 1,
+   "Status": "Active",
+   "Attendance": 78.0,
+   "Id": 4
+  },
+  {
+   "StudentId": 10,
+   "CourseId": 1,
+   "Status": "Active",
+   "Attendance": 85.0,
+   "Id": 5
+  },
+  {
+   "StudentId": 6,
+   "CourseId": 2,
+   "Status": "Active",
+   "Attendance": 90.0,
+   "Id": 6
+  },
+  {
+   "StudentId": 7,
+   "CourseId": 2,
+   "Status": "Active",
+   "Attendance": 94.0,
+   "Id": 7
+  },
+  {
+   "StudentId": 8,
+   "CourseId": 2,
+   "Status": "Active",
+   "Attendance": 87.0,
+   "Id": 8
+  },
+  {
+   "StudentId": 11,
+   "CourseId": 2,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 9
+  },
+  {
+   "StudentId": 12,
+   "CourseId": 2,
+   "Status": "Active",
+   "Attendance": 83.0,
+   "Id": 10
+  },
+  {
+   "StudentId": 7,
+   "CourseId": 3,
+   "Status": "Active",
+   "Attendance": 96.0,
+   "Id": 11
+  },
+  {
+   "StudentId": 9,
+   "CourseId": 3,
+   "Status": "Active",
+   "Attendance": 89.0,
+   "Id": 12
+  },
+  {
+   "StudentId": 10,
+   "CourseId": 3,
+   "Status": "Active",
+   "Attendance": 93.0,
+   "Id": 13
+  },
+  {
+   "StudentId": 13,
+   "CourseId": 3,
+   "Status": "Active",
+   "Attendance": 87.0,
+   "Id": 14
+  },
+  {
+   "StudentId": 14,
+   "CourseId": 3,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 15
+  },
+  {
+   "StudentId": 8,
+   "CourseId": 4,
+   "Status": "Active",
+   "Attendance": 88.0,
+   "Id": 16
+  },
+  {
+   "StudentId": 11,
+   "CourseId": 4,
+   "Status": "Active",
+   "Attendance": 92.0,
+   "Id": 17
+  },
+  {
+   "StudentId": 12,
+   "CourseId": 4,
+   "Status": "Active",
+   "Attendance": 85.0,
+   "Id": 18
+  },
+  {
+   "StudentId": 13,
+   "CourseId": 4,
+   "Status": "Active",
+   "Attendance": 90.0,
+   "Id": 19
+  },
+  {
+   "StudentId": 15,
+   "CourseId": 4,
+   "Status": "Active",
+   "Attendance": 86.0,
+   "Id": 20
+  },
+  {
+   "StudentId": 6,
+   "CourseId": 5,
+   "Status": "Active",
+   "Attendance": 94.0,
+   "Id": 21
+  },
+  {
+   "StudentId": 9,
+   "CourseId": 5,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 22
+  },
+  {
+   "StudentId": 14,
+   "CourseId": 5,
+   "Status": "Active",
+   "Attendance": 88.0,
+   "Id": 23
+  },
+  {
+   "StudentId": 15,
+   "CourseId": 5,
+   "Status": "Active",
+   "Attendance": 93.0,
+   "Id": 24
+  },
+  {
+   "StudentId": 10,
+   "CourseId": 6,
+   "Status": "Active",
+   "Attendance": 89.0,
+   "Id": 25
+  },
+  {
+   "StudentId": 11,
+   "CourseId": 6,
+   "Status": "Active",
+   "Attendance": 92.0,
+   "Id": 26
+  },
+  {
+   "StudentId": 13,
+   "CourseId": 6,
+   "Status": "Active",
+   "Attendance": 87.0,
+   "Id": 27
+  },
+  {
+   "StudentId": 15,
+   "CourseId": 6,
+   "Status": "Active",
+   "Attendance": 90.0,
+   "Id": 28
+  },
+  {
+   "StudentId": 7,
+   "CourseId": 7,
+   "Status": "Active",
+   "Attendance": 95.0,
+   "Id": 29
+  },
+  {
+   "StudentId": 8,
+   "CourseId": 7,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 30
+  },
+  {
+   "StudentId": 12,
+   "CourseId": 7,
+   "Status": "Active",
+   "Attendance": 88.0,
+   "Id": 31
+  },
+  {
+   "StudentId": 14,
+   "CourseId": 7,
+   "Status": "Active",
+   "Attendance": 93.0,
+   "Id": 32
+  },
+  {
+   "StudentId": 6,
+   "CourseId": 8,
+   "Status": "Active",
+   "Attendance": 97.0,
+   "Id": 33
+  },
+  {
+   "StudentId": 9,
+   "CourseId": 8,
+   "Status": "Active",
+   "Attendance": 94.0,
+   "Id": 34
+  },
+  {
+   "StudentId": 13,
+   "CourseId": 8,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 35
+  },
+  {
+   "StudentId": 10,
+   "CourseId": 9,
+   "Status": "Active",
+   "Attendance": 90.0,
+   "Id": 36
+  },
+  {
+   "StudentId": 11,
+   "CourseId": 9,
+   "Status": "Active",
+   "Attendance": 93.0,
+   "Id": 37
+  },
+  {
+   "StudentId": 12,
+   "CourseId": 9,
+   "Status": "Active",
+   "Attendance": 87.0,
+   "Id": 38
+  },
+  {
+   "StudentId": 15,
+   "CourseId": 9,
+   "Status": "Active",
+   "Attendance": 89.0,
+   "Id": 39
+  },
+  {
+   "StudentId": 8,
+   "CourseId": 10,
+   "Status": "Active",
+   "Attendance": 92.0,
+   "Id": 40
+  },
+  {
+   "StudentId": 10,
+   "CourseId": 10,
+   "Status": "Active",
+   "Attendance": 88.0,
+   "Id": 41
+  },
+  {
+   "StudentId": 13,
+   "CourseId": 10,
+   "Status": "Active",
+   "Attendance": 91.0,
+   "Id": 42
+  },
+  {
+   "StudentId": 14,
+   "CourseId": 10,
+   "Status": "Active",
+   "Attendance": 94.0,
+   "Id": 43
+  }
+ ],
+ "Topics": [
+  {
+   "CourseId": 1,
+   "Title": "Course Introduction and Python Basics",
+   "Content": "Introduction to programming concepts, Python installation, and basic syntax including variables, data types, and operators.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 1
+  },
+  {
+   "CourseId": 1,
+   "Title": "Control Structures",
+   "Content": "Conditional statements (if/else), loops (for/while), and logical operators in Python.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 2
+  },
+  {
+   "CourseId": 1,
+   "Title": "Functions and Modules",
+   "Content": "Defining and using functions, parameters, return values, and importing modules.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 3
+  },
+  {
+   "CourseId": 1,
+   "Title": "Assignment 1: Basic Python Program",
+   "Content": "Create a simple Python program that calculates the average of numbers entered by the user.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-02-15",
+   "TotalPoints": 100,
+   "Id": 4
+  },
+  {
+   "CourseId": 1,
+   "Title": "Quiz 1: Python Fundamentals",
+   "Content": "Multiple choice quiz covering basic Python syntax and concepts.",
+   "TopicType": "Quiz",
+   "OrderIndex": 5,
+   "IsPublished": 1,
+   "DueDate": "2026-02-20",
+   "TotalPoints": 50,
+   "Id": 5
+  },
+  {
+   "CourseId": 2,
+   "Title": "Introduction to Algorithms and Big O Notation",
+   "Content": "Algorithm analysis, time complexity, space complexity, and Big O notation fundamentals.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 6
+  },
+  {
+   "CourseId": 2,
+   "Title": "Arrays and Linked Lists",
+   "Content": "Array operations, linked list implementation, and comparison of data structures.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 7
+  },
+  {
+   "CourseId": 2,
+   "Title": "Stacks and Queues",
+   "Content": "LIFO and FIFO data structures, implementations, and applications.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 8
+  },
+  {
+   "CourseId": 2,
+   "Title": "Assignment 1: Data Structure Implementation",
+   "Content": "Implement a linked list and stack data structure with all basic operations.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-02-15",
+   "TotalPoints": 150,
+   "Id": 9
+  },
+  {
+   "CourseId": 3,
+   "Title": "HTML5 and CSS3 Fundamentals",
+   "Content": "HTML structure, semantic elements, CSS styling, flexbox, and responsive design.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 10
+  },
+  {
+   "CourseId": 3,
+   "Title": "JavaScript and DOM Manipulation",
+   "Content": "JavaScript basics, DOM manipulation, event handling, and modern ES6+ features.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 11
+  },
+  {
+   "CourseId": 3,
+   "Title": "React.js Fundamentals",
+   "Content": "Components, props, state, hooks, and building interactive user interfaces.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 12
+  },
+  {
+   "CourseId": 3,
+   "Title": "Project 1: Personal Portfolio Website",
+   "Content": "Create a responsive personal portfolio website using HTML, CSS, and JavaScript.",
+   "TopicType": "Project",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-03-01",
+   "TotalPoints": 200,
+   "Id": 13
+  },
+  {
+   "CourseId": 4,
+   "Title": "Database Design and ER Modeling",
+   "Content": "Entity-relationship modeling, normalization, and database design principles.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 14
+  },
+  {
+   "CourseId": 4,
+   "Title": "SQL Fundamentals",
+   "Content": "SQL syntax, SELECT statements, JOINs, subqueries, and database operations.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 15
+  },
+  {
+   "CourseId": 4,
+   "Title": "Advanced SQL and Transactions",
+   "Content": "Advanced queries, stored procedures, triggers, and transaction management.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 16
+  },
+  {
+   "CourseId": 4,
+   "Title": "Assignment 1: Database Design Project",
+   "Content": "Design and implement a database for a library management system.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-02-20",
+   "TotalPoints": 180,
+   "Id": 17
+  },
+  {
+   "CourseId": 5,
+   "Title": "Introduction to AI and Problem Solving",
+   "Content": "AI history, problem-solving approaches, and search algorithms.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 18
+  },
+  {
+   "CourseId": 5,
+   "Title": "Knowledge Representation and Reasoning",
+   "Content": "Logic, knowledge representation, and reasoning systems.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 19
+  },
+  {
+   "CourseId": 5,
+   "Title": "Machine Learning Fundamentals",
+   "Content": "Introduction to machine learning, supervised and unsupervised learning.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 20
+  },
+  {
+   "CourseId": 5,
+   "Title": "Project 1: AI Chatbot",
+   "Content": "Develop a simple rule-based chatbot with natural language processing capabilities.",
+   "TopicType": "Project",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-04-01",
+   "TotalPoints": 250,
+   "Id": 21
+  },
+  {
+   "CourseId": 6,
+   "Title": "Security Fundamentals and Threats",
+   "Content": "Information security concepts, CIA triad, and common cyber threats.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 22
+  },
+  {
+   "CourseId": 6,
+   "Title": "Cryptography and Network Security",
+   "Content": "Encryption algorithms, digital signatures, and network security protocols.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 23
+  },
+  {
+   "CourseId": 6,
+   "Title": "Ethical Hacking and Penetration Testing",
+   "Content": "Penetration testing methodologies, vulnerability assessment, and ethical hacking tools.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 24
+  },
+  {
+   "CourseId": 6,
+   "Title": "Lab 1: Security Assessment",
+   "Content": "Perform a security assessment on a sample network and document vulnerabilities.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-03-15",
+   "TotalPoints": 150,
+   "Id": 25
+  },
+  {
+   "CourseId": 7,
+   "Title": "Software Development Lifecycle",
+   "Content": "Waterfall, Agile, Scrum, and other software development methodologies.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 26
+  },
+  {
+   "CourseId": 7,
+   "Title": "Requirements Analysis and Design",
+   "Content": "Requirements gathering, use cases, UML diagrams, and software design patterns.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 27
+  },
+  {
+   "CourseId": 7,
+   "Title": "Testing and Quality Assurance",
+   "Content": "Testing methodologies, unit testing, integration testing, and quality assurance processes.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 28
+  },
+  {
+   "CourseId": 7,
+   "Title": "Project 1: Team Software Project",
+   "Content": "Develop a complete software application as a team using Agile methodology.",
+   "TopicType": "Project",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-05-01",
+   "TotalPoints": 300,
+   "Id": 29
+  },
+  {
+   "CourseId": 8,
+   "Title": "Supervised Learning Algorithms",
+   "Content": "Linear regression, logistic regression, decision trees, and ensemble methods.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 30
+  },
+  {
+   "CourseId": 8,
+   "Title": "Unsupervised Learning",
+   "Content": "Clustering algorithms, dimensionality reduction, and association rule learning.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 31
+  },
+  {
+   "CourseId": 8,
+   "Title": "Deep Learning and Neural Networks",
+   "Content": "Neural network architectures, backpropagation, and deep learning frameworks.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 32
+  },
+  {
+   "CourseId": 8,
+   "Title": "Project 1: ML Model Development",
+   "Content": "Develop and train a machine learning model for a real-world dataset.",
+   "TopicType": "Project",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-04-15",
+   "TotalPoints": 280,
+   "Id": 33
+  },
+  {
+   "CourseId": 9,
+   "Title": "Network Fundamentals and OSI Model",
+   "Content": "OSI model layers, network protocols, and basic networking concepts.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 34
+  },
+  {
+   "CourseId": 9,
+   "Title": "TCP/IP Protocol Suite",
+   "Content": "TCP/IP protocols, IP addressing, subnetting, and routing concepts.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 35
+  },
+  {
+   "CourseId": 9,
+   "Title": "Network Security and Applications",
+   "Content": "Network security threats, firewalls, VPNs, and network applications.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 36
+  },
+  {
+   "CourseId": 9,
+   "Title": "Lab 1: Network Configuration",
+   "Content": "Configure a small network with routers, switches, and implement basic security measures.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-03-20",
+   "TotalPoints": 160,
+   "Id": 37
+  },
+  {
+   "CourseId": 10,
+   "Title": "Process Management and Scheduling",
+   "Content": "Process concepts, CPU scheduling algorithms, and process synchronization.",
+   "TopicType": "Lesson",
+   "OrderIndex": 1,
+   "IsPublished": 1,
+   "Id": 38
+  },
+  {
+   "CourseId": 10,
+   "Title": "Memory Management",
+   "Content": "Memory allocation, virtual memory, paging, and segmentation.",
+   "TopicType": "Lesson",
+   "OrderIndex": 2,
+   "IsPublished": 1,
+   "Id": 39
+  },
+  {
+   "CourseId": 10,
+   "Title": "File Systems and I/O",
+   "Content": "File system structures, I/O systems, and storage management.",
+   "TopicType": "Lesson",
+   "OrderIndex": 3,
+   "IsPublished": 1,
+   "Id": 40
+  },
+  {
+   "CourseId": 10,
+   "Title": "Assignment 1: OS Simulation",
+   "Content": "Simulate process scheduling and memory management algorithms.",
+   "TopicType": "Assignment",
+   "OrderIndex": 4,
+   "IsPublished": 1,
+   "DueDate": "2026-03-25",
+   "TotalPoints": 170,
+   "Id": 41
+  }
+ ]
+}

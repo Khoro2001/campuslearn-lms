@@ -1,125 +1,78 @@
+# CampusLearn
 
+**A learning management system for a university: students enrol in courses and follow their topics and deadlines, lecturers run their courses and class lists, and administrators see the whole campus.**
 
-## ✨ Technology Stack
+It is built as small services: a React frontend, an authentication service and a course service in Node.js, all sharing one SQL Server database. The database rules (unique emails and course codes, valid roles, course levels and enrolment states, foreign keys between users, courses, topics and enrolments) live in the schema itself.
 
-This scaffold provides a robust foundation built with:
+🔗 **Live demo:** https://khoro2001.github.io/campuslearn-web-appliction/
 
-### 🎯 Core Framework
-- **⚡ Next.js 15** - The React framework for production with App Router
-- **📘 TypeScript 5** - Type-safe JavaScript for better developer experience
-- **🎨 Tailwind CSS 4** - Utility-first CSS framework for rapid UI development
+The live demo runs the real frontend in your browser against a copy of the seed data, so you can sign in as a student, lecturer or administrator and try everything. Changes stay in your browser.
 
-### 🧩 UI Components & Styling
-- **🧩 shadcn/ui** - High-quality, accessible components built on Radix UI
-- **🎯 Lucide React** - Beautiful & consistent icon library
-- **🌈 Framer Motion** - Production-ready motion library for React
-- **🎨 Next Themes** - Perfect dark mode in 2 lines of code
+![CampusLearn student dashboard](images/student-dashboard.png)
 
-### 📋 Forms & Validation
-- **🎣 React Hook Form** - Performant forms with easy validation
-- **✅ Zod** - TypeScript-first schema validation
+---
 
-### 🔄 State Management & Data Fetching
-- **🐻 Zustand** - Simple, scalable state management
-- **🔄 TanStack Query** - Powerful data synchronization for React
-- **🌐 Axios** - Promise-based HTTP client
+## What each role can do
 
-### 🗄️ Database & Backend
-- **🗄️ Prisma** - Next-generation Node.js and TypeScript ORM
-- **🔐 NextAuth.js** - Complete open-source authentication solution
+| Role | Features |
+|---|---|
+| Student | Register, browse and search the course catalogue, enrol (refused when a course is full) and drop courses, see attendance, credits and grades, open a course to see its lessons, assignments, quizzes and due dates |
+| Lecturer | See only their own courses, the class list for each with attendance flagged under 80%, create courses, publish lessons, assignments, quizzes and projects |
+| Admin | Campus numbers (courses, students, lecturers, active enrolments, average attendance), enrolments by department, every user with what they teach or take, add lecturers and admins, archive any course |
 
-### 🎨 Advanced UI Features
-- **📊 TanStack Table** - Headless UI for building tables and datagrids
-- **🖱️ DND Kit** - Modern drag and drop toolkit for React
-- **📊 Recharts** - Redefined chart library built with React and D3
-- **🖼️ Sharp** - High performance image processing
-
-### 🌍 Internationalization & Utilities
-- **🌍 Next Intl** - Internationalization library for Next.js
-- **📅 Date-fns** - Modern JavaScript date utility library
-- **🪝 ReactUse** - Collection of essential React hooks for modern development
-
-## 🎯 Why This Scaffold?
-
-- **🏎️ Fast Development** - Pre-configured tooling and best practices
-- **🎨 Beautiful UI** - Complete shadcn/ui component library with advanced interactions
-- **🔒 Type Safety** - Full TypeScript configuration with Zod validation
-- **📱 Responsive** - Mobile-first design principles with smooth animations
-- **🗄️ Database Ready** - Prisma ORM configured for rapid backend development
-- **🔐 Auth Included** - NextAuth.js for secure authentication flows
-- **📊 Data Visualization** - Charts, tables, and drag-and-drop functionality
-- **🌍 i18n Ready** - Multi-language support with Next Intl
-- **🚀 Production Ready** - Optimized build and deployment settings
-
-## 🚀 Quick Start
-
-```bash
-# Install dependencies
-npm install
-
-# Start development server
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
-```
-
-Open [http://localhost:3000](http://localhost:3000) to see application running.
-
-
-
-- **💻 Code Generation** - Generate components, pages, and features instantly
-- **🎨 UI Development** - Create beautiful interfaces with AI assistance  
-- **🔧 Bug Fixing** - Identify and resolve issues with intelligent suggestions
-- **📝 Documentation** - Auto-generate comprehensive documentation
-- **🚀 Optimization** - Performance improvements and best practices
-
-## 📁 Project Structure
+## How it is built
 
 ```
-src/
-├── app/                 # Next.js App Router pages
-├── components/          # Reusable React components
-│   └── ui/             # shadcn/ui components
-├── hooks/              # Custom React hooks
-└── lib/                # Utility functions and configurations
+Browser ──► nginx (frontend) ──┬──► auth-service   :3001  /api/auth/*
+                               └──► course-service :3002  /api/courses/*
+                                          │
+                                          ▼
+                                SQL Server 2022 (CampusLearnDB)
 ```
 
-## 🎨 Available Features & Components
+- **Auth service:** registration (students only; lecturers and admins are added by an admin), login with bcrypt-hashed passwords, JWT tokens, profile and user management.
+- **Course service:** the catalogue, course detail with topics, enrolment and dropping with capacity checks, class lists, topic publishing and admin statistics. Every write checks the caller's role, and lecturers can only change their own courses.
+- **Database:** four tables (Users, Courses, Topics, Enrollments) with constraints and indexes, seeded with 15 users, 10 courses, 41 topics and 43 enrolments. The database container builds and seeds itself on first start and keeps its data after that.
+- **Security:** parameterised queries everywhere, Helmet headers, rate limiting, CORS locked to the frontend, input validation with Joi on every request.
+- **Tests:** route tests for both services run against a fake database pool on every push (GitHub Actions), along with a production build of the frontend.
 
-This scaffold includes a comprehensive set of modern web development tools:
+## Tech stack
 
-### 🧩 UI Components (shadcn/ui)
-- **Layout**: Card, Separator, Aspect Ratio, Resizable Panels
-- **Forms**: Input, Textarea, Select, Checkbox, Radio Group, Switch
-- **Feedback**: Alert, Toast (Sonner), Progress, Skeleton
-- **Navigation**: Breadcrumb, Menubar, Navigation Menu, Pagination
-- **Overlay**: Dialog, Sheet, Popover, Tooltip, Hover Card
-- **Data Display**: Badge, Avatar, Calendar
+| Layer | Tools |
+|---|---|
+| Frontend | React 18, Vite, Tailwind CSS |
+| Services | Node.js 20, Express, Joi, JSON Web Tokens, bcrypt |
+| Database | Microsoft SQL Server 2022, T-SQL |
+| Infrastructure | Docker, Docker Compose, nginx |
+| CI | GitHub Actions, Node's built-in test runner |
+| Demo hosting | GitHub Pages |
 
-### 📊 Advanced Data Features
-- **Tables**: Powerful data tables with sorting, filtering, pagination (TanStack Table)
-- **Charts**: Beautiful visualizations with Recharts
-- **Forms**: Type-safe forms with React Hook Form + Zod validation
+## Folder structure
 
-### 🎨 Interactive Features
-- **Animations**: Smooth micro-interactions with Framer Motion
-- **Drag & Drop**: Modern drag-and-drop functionality with DND Kit
-- **Theme Switching**: Built-in dark/light mode support
+```
+campuslearn-web-appliction/
+├── frontend/                  # React app
+│   ├── src/
+│   │   ├── pages/             # Login, StudentHome, LecturerHome, AdminHome, CourseDetail
+│   │   ├── demo/              # in-browser API and seed data for the live demo
+│   │   ├── api.js             # calls the services (or the demo API)
+│   │   └── ui.jsx             # shared components
+│   ├── nginx.conf             # serves the app and routes /api to the services
+│   └── Dockerfile
+├── services/
+│   ├── auth-service/          # /api/auth: register, login, profile, users
+│   └── course-service/        # /api/courses: catalogue, enrolment, topics, stats
+│       ├── routes/  config/  middleware/  tests/
+│       └── Dockerfile
+├── database/
+│   ├── scripts/               # schema and seed data, run in order
+│   ├── entrypoint.sh          # creates and seeds CampusLearnDB on first start
+│   └── Dockerfile
+├── docs/                      # built live demo (GitHub Pages)
+├── docker-compose.yml         # database, both services and the frontend
+└── .github/workflows/ci.yml
+```
 
-### 🔐 Backend Integration
-- **Authentication**: Ready-to-use auth flows with NextAuth.js
-- **Database**: Type-safe database operations with Prisma
-- **API Client**: HTTP requests with Axios + TanStack Query
-- **State Management**: Simple and scalable with Zustand
+## Demo accounts
 
-### 🌍 Production Features
-- **Internationalization**: Multi-language support with Next Intl
-- **Image Optimization**: Automatic image processing with Sharp
-- **Type Safety**: End-to-end TypeScript with Zod validation
-- **Essential Hooks**: 100+ useful React hooks with ReactUse for common patterns
-
-
+Every seeded account uses the password `password`: `alice.wong@campuslearn.com` (student), `dr.smith@campuslearn.com` (lecturer) and `admin@campuslearn.com` (admin).

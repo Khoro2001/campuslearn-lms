@@ -1,0 +1,21 @@
+{
+  "name": "campuslearn-course-service",
+  "version": "2.0.0",
+  "description": "CampusLearn course service: courses, topics, enrolments and reporting",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "joi": "^17.13.3",
+    "jsonwebtoken": "^9.0.2",
+    "mssql": "^11.0.1"
+  },
+  "license": "MIT"
+}

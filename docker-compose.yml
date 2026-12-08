@@ -1,136 +1,57 @@
-# Docker Compose for CampusLearn
-version: '3.8'
-
+# CampusLearn: SQL Server, two Node.js services and the React frontend behind nginx.
+# Start everything with: docker compose up --build   →   http://localhost:8080
 services:
-  # Database
   database:
-    build: ./campuslearn/database
-    container_name: campuslearn-db
-    user: root
+    build: ./database
     environment:
-      - ACCEPT_EULA=Y
-      - MSSQL_SA_PASSWORD=YourStrongPassword123!
-      - MSSQL_PID=Express
+      ACCEPT_EULA: "Y"
+      MSSQL_PID: Express
+      MSSQL_SA_PASSWORD: ${DB_PASSWORD:-CampusLearn!2026}
     ports:
       - "1433:1433"
     volumes:
-      - mssql_data:/var/opt/mssql/data
-      - ./campuslearn/database/scripts:/scripts
-    networks:
-      - campuslearn-network
+      - mssql_data:/var/opt/mssql
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -f sqlservr || exit 1"]
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -b -Q \"IF NOT EXISTS (SELECT 1 FROM CampusLearnDB.dbo.Topics) RAISERROR('not seeded', 16, 1)\""]
       interval: 10s
       timeout: 5s
-      retries: 5
+      retries: 30
       start_period: 30s
 
-  # Database initialization (simplified)
-  db-init:
-    image: alpine:latest
-    container_name: campuslearn-db-init
-    depends_on:
-      database:
-        condition: service_healthy
-        
-    command: >
-      sh -c "
-        echo 'Database initialization service - ready for manual setup' &&
-        echo 'The database is running and healthy.' &&
-        echo 'To initialize the database manually, run:' &&
-        echo '1. Create the database: docker exec campuslearn-db /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"YourStrongPassword123!\" -Q \"CREATE DATABASE CampusLearnDB\"' &&
-        echo '2. Run schema script: docker exec campuslearn-db /opt/mssql-tools/bin/sqlcmd -S localhost -U sa -P \"YourStrongPassword123!\" -d CampusLearnDB -i /scripts/01-complete-schema.sql'
-      "
-    networks:
-      - campuslearn-network
-
-  # Auth Service
   auth-service:
-    build: ./campuslearn/backend/auth-service
-    container_name: campuslearn-auth
-    environment:
-      - NODE_ENV=production
-      - PORT=3001
-      - DB_SERVER=database
-      - DB_USER=sa
-      - DB_PASSWORD=YourStrongPassword123!
-      - DB_DATABASE=CampusLearnDB
-      - JWT_SECRET=your-super-secret-jwt-key-change-this-in-production
-      - JWT_EXPIRES_IN=24h
-      - CORS_ORIGIN=http://localhost:3000
-    ports:
-      - "3001:3001"
+    build: ./services/auth-service
+    environment: &service-env
+      PORT: "3001"
+      DB_SERVER: database
+      DB_USER: sa
+      DB_PASSWORD: ${DB_PASSWORD:-CampusLearn!2026}
+      DB_DATABASE: CampusLearnDB
+      JWT_SECRET: ${JWT_SECRET:-change-me-before-deploying}
+      JWT_EXPIRES_IN: 8h
+      CORS_ORIGIN: http://localhost:8080
     depends_on:
       database:
         condition: service_healthy
-      db-init:
-        condition: service_completed_successfully
-    networks:
-      - campuslearn-network
     restart: unless-stopped
 
-  # Course Service
   course-service:
-    build: ./campuslearn/backend/course-service
-    container_name: campuslearn-course
+    build: ./services/course-service
     environment:
-      - NODE_ENV=production
-      - PORT=3002
-      - DB_SERVER=database
-      - DB_USER=sa
-      - DB_PASSWORD=YourStrongPassword123!
-      - DB_DATABASE=CampusLearnDB
-      - CORS_ORIGIN=http://localhost:3000
-    ports:
-      - "3002:3002"
+      <<: *service-env
+      PORT: "3002"
     depends_on:
       database:
         condition: service_healthy
-      db-init:
-        condition: service_completed_successfully
-    networks:
-      - campuslearn-network
     restart: unless-stopped
 
-  # Next.js Application
-  nextjs-app:
-    build: .
-    container_name: campuslearn-nextjs
-    environment:
-      - NODE_ENV=production
-      - PORT=3000
-      - DATABASE_URL=postgresql://sa:YourStrongPassword123!@database:1433/CampusLearnDB
-      - NEXTAUTH_SECRET=your-nextauth-secret-here
-      - NEXTAUTH_URL=http://localhost:3000
+  frontend:
+    build: ./frontend
     ports:
-      - "3000:3000"
+      - "8080:80"
     depends_on:
       - auth-service
       - course-service
-    networks:
-      - campuslearn-network
-    restart: unless-stopped
-
-  # API Gateway (Nginx)
-  api-gateway:
-    image: nginx:alpine
-    container_name: campuslearn-gateway
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ./campuslearn/deployment/nginx/nginx.conf:/etc/nginx/nginx.conf
-    depends_on:
-      - auth-service
-      - course-service
-      - nextjs-app
-    networks:
-      - campuslearn-network
     restart: unless-stopped
 
 volumes:
   mssql_data:
-
-networks:
-  campuslearn-network:
-    driver: bridge
