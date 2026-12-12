@@ -1,0 +1,9 @@
+{
+  "name": "campuslearn",
+  "private": true,
+  "workspaces": ["core", "api", "web"],
+  "scripts": {
+    "test": "npm test -w core && npm test -w api",
+    "build:demo": "npm run build:demo -w web"
+  }
+}

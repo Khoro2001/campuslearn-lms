@@ -1,0 +1,18 @@
+{
+  "name": "@campuslearn/core",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./store/memory": "./src/store/memory.js",
+    "./store/mssql": "./src/store/mssql.js",
+    "./seed": "./seed/index.js",
+    "./routes": "./src/routes.js"
+  },
+  "scripts": { "test": "vitest run" },
+  "dependencies": { "bcryptjs": "^2.4.3" },
+  "devDependencies": { "vitest": "^2.1.8" },
+  "optionalDependencies": { "mssql": "^11.0.1" }
+}

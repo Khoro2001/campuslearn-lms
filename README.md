@@ -1,78 +1,86 @@
 # CampusLearn
 
-**A learning management system for a university: students enrol in courses and follow their topics and deadlines, lecturers run their courses and class lists, and administrators see the whole campus.**
+A learning management system for a university: lecturers publish course material, set assignments, quizzes and timed tests, and mark them. Students work through lessons, hand in work, write tests and follow their marks. Administrators manage people, courses and enrolments.
 
-It is built as small services: a React frontend, an authentication service and a course service in Node.js, all sharing one SQL Server database. The database rules (unique emails and course codes, valid roles, course levels and enrolment states, foreign keys between users, courses, topics and enrolments) live in the schema itself.
+**Live demo:** https://khoro2001.github.io/campuslearn-lms/
+The demo runs the real application code in your browser and loads a sample university. Pick a student, lecturer or administrator account on the sign-in page (password `Demo1234`). Your changes stay on your device, and "Reset the demo" starts again.
 
-🔗 **Live demo:** https://khoro2001.github.io/campuslearn-lms/
+## What it does
 
-The live demo runs the real frontend in your browser against a copy of the seed data, so you can sign in as a student, lecturer or administrator and try everything. Changes stay in your browser.
+**Students**
+- Work through modules and lessons written in Markdown, with code examples, videos and further reading. Lessons can be ticked off, and progress is tracked per course.
+- Hand in assignments with up to five files. If the lecturer allows late work, it loses a set percentage per day.
+- Take quizzes and timed tests. The timer runs on the server, answers save as you type and survive a refresh, and work is submitted automatically when time is up.
+- See marks, feedback, the course mark so far and the pass or distinction band.
+- Read announcements, ask questions in course discussions and use a calendar of deadlines and test dates.
 
-![CampusLearn student dashboard](images/student-dashboard.png)
+**Lecturers**
+- Build courses from modules and lessons. Modules can unlock on a date.
+- Set assignments with instructions and marking criteria, total marks, a due date, and late work allowed or refused with a penalty per day. Mark submissions with feedback.
+- Build tests from six question types: one answer, several answers (with partial credit), true or false, short answer, number with tolerance, and essay. Tests can have opening and closing times, a time limit, a set number of attempts, shuffled questions and a pass mark, and you choose when students see the answers. Essays and short answers can be marked by hand.
+- See each test's results, how each question went, a weighted gradebook with CSV export, and a list of students at risk: low marks, missed deadlines, little progress or no recent activity.
+- Post announcements, pin, lock and moderate discussions, and mark the best answer.
 
----
+**Administrators**
+- Add, edit and deactivate people, change roles and reset passwords.
+- Create courses, assign lecturers, and publish or archive courses.
+- Import people and enrolments from CSV files. Each row is checked separately, and problems are listed.
+- View campus-wide figures and an audit log of every change.
 
-## What each role can do
-
-| Role | Features |
-|---|---|
-| Student | Register, browse and search the course catalogue, enrol (refused when a course is full) and drop courses, see attendance, credits and grades, open a course to see its lessons, assignments, quizzes and due dates |
-| Lecturer | See only their own courses, the class list for each with attendance flagged under 80%, create courses, publish lessons, assignments, quizzes and projects |
-| Admin | Campus numbers (courses, students, lecturers, active enrolments, average attendance), enrolments by department, every user with what they teach or take, add lecturers and admins, archive any course |
+The sample university has 30 real lessons across Python programming, database systems, data engineering and web development, with 24 students and a term's worth of submissions, attempts, marks and discussions.
 
 ## How it is built
 
-```
-Browser ──► nginx (frontend) ──┬──► auth-service   :3001  /api/auth/*
-                               └──► course-service :3002  /api/courses/*
-                                          │
-                                          ▼
-                                SQL Server 2022 (CampusLearnDB)
-```
+The business rules live in one package, `core`, and do not depend on where data is stored. They run in three places:
+- On the **API** server against **SQL Server**.
+- In the tests against an in-memory store and against a real SQL Server.
+- In the browser for the demo.
 
-- **Auth service:** registration (students only; lecturers and admins are added by an admin), login with bcrypt-hashed passwords, JWT tokens, profile and user management.
-- **Course service:** the catalogue, course detail with topics, enrolment and dropping with capacity checks, class lists, topic publishing and admin statistics. Every write checks the caller's role, and lecturers can only change their own courses.
-- **Database:** four tables (Users, Courses, Topics, Enrollments) with constraints and indexes, seeded with 15 users, 10 courses, 41 topics and 43 enrolments. The database container builds and seeds itself on first start and keeps its data after that.
-- **Security:** parameterised queries everywhere, Helmet headers, rate limiting, CORS locked to the frontend, input validation with Joi on every request.
-- **Tests:** route tests for both services run against a fake database pool on every push (GitHub Actions), along with a production build of the frontend.
+The API's routes and the web client's calls come from the same route table, so they cannot drift apart.
+
+Every rule is enforced in `core`, not in the screens. For example:
+- A student can open only courses they are enrolled in.
+- A test cannot be started before it opens or after its attempts are used.
+- Answers sent after the deadline plus 30 seconds of grace are refused.
+- Correct answers never leave the server before they are allowed to be shown.
+- A question cannot be changed after students have attempted it.
 
 ## Tech stack
 
-| Layer | Tools |
+| Part | Technology |
 |---|---|
-| Frontend | React 18, Vite, Tailwind CSS |
-| Services | Node.js 20, Express, Joi, JSON Web Tokens, bcrypt |
-| Database | Microsoft SQL Server 2022, T-SQL |
-| Infrastructure | Docker, Docker Compose, nginx |
-| CI | GitHub Actions, Node's built-in test runner |
-| Demo hosting | GitHub Pages |
+| Business rules | JavaScript (ES modules), bcryptjs |
+| API | Node.js 20, Express, JSON Web Tokens, Helmet, rate limiting |
+| Database | Microsoft SQL Server 2022 (T-SQL schema with constraints, foreign keys and reporting views) |
+| Web app | React 18, React Router, Vite, Tailwind CSS, marked + DOMPurify for Markdown |
+| Tests | Vitest, Supertest, an end-to-end HTTP check, Playwright |
+| Delivery | GitHub Actions (tests against a SQL Server service container), Docker, GitHub Pages for the demo |
 
 ## Folder structure
 
 ```
 campuslearn-lms/
-├── frontend/                  # React app
+├── core/                       # business rules shared by the API, the tests and the demo
 │   ├── src/
-│   │   ├── pages/             # Login, StudentHome, LecturerHome, AdminHome, CourseDetail
-│   │   ├── demo/              # in-browser API and seed data for the live demo
-│   │   ├── api.js             # calls the services (or the demo API)
-│   │   └── ui.jsx             # shared components
-│   ├── nginx.conf             # serves the app and routes /api to the services
-│   └── Dockerfile
-├── services/
-│   ├── auth-service/          # /api/auth: register, login, profile, users
-│   └── course-service/        # /api/courses: catalogue, enrolment, topics, stats
-│       ├── routes/  config/  middleware/  tests/
-│       └── Dockerfile
-├── database/
-│   ├── scripts/               # schema and seed data, run in order
-│   ├── entrypoint.sh          # creates and seeds CampusLearnDB on first start
-│   └── Dockerfile
-├── docs/                      # built live demo (GitHub Pages)
-├── docker-compose.yml         # database, both services and the frontend
-└── .github/workflows/ci.yml
+│   │   ├── service/            # accounts, courses, assignments, quizzes, community, grades, dashboards
+│   │   ├── store/              # memory.js (tests and demo) and mssql.js (SQL Server)
+│   │   ├── routes.js           # the route table used by the API and the web client
+│   │   └── schema.js, csv.js, validate.js, errors.js
+│   ├── seed/
+│   │   ├── content/            # lesson material in Markdown, one folder per course
+│   │   └── catalogue.js, index.js   # the sample university
+│   └── test/                   # rules tested in memory and on SQL Server
+├── api/
+│   ├── src/                    # Express app, database setup, server
+│   └── test/                   # API tests and the end-to-end HTTP check
+├── web/
+│   └── src/
+│       ├── pages/              # dashboards, course, lesson, assignment, quiz, test builder, attempt,
+│       │                       # discussion, calendar, profile and admin pages
+│       └── api.js, auth.jsx, ui.jsx, md.jsx
+├── database/scripts/           # 01-schema.sql, 02-reporting-views.sql
+├── docs/                       # the published demo (GitHub Pages)
+├── .github/workflows/ci.yml
+├── Dockerfile
+└── docker-compose.yml          # SQL Server and the app together
 ```
-
-## Demo accounts
-
-Every seeded account uses the password `password`: `alice.wong@campuslearn.com` (student), `dr.smith@campuslearn.com` (lecturer) and `admin@campuslearn.com` (admin).

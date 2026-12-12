@@ -1,31 +1,54 @@
-name: Test and build
+name: Test, build and publish the demo
 on:
   push:
     branches: [main]
   pull_request:
+permissions:
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        service: [auth-service, course-service]
-    defaults:
-      run:
-        working-directory: services/${{ matrix.service }}
+    services:
+      sqlserver:
+        image: mcr.microsoft.com/mssql/server:2022-latest
+        env:
+          ACCEPT_EULA: "Y"
+          MSSQL_SA_PASSWORD: CampusLearn!2026
+          MSSQL_PID: Developer
+        ports: ["1433:1433"]
+        options: >-
+          --health-cmd "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P 'CampusLearn!2026' -C -Q 'SELECT 1' || exit 1"
+          --health-interval 10s --health-timeout 5s --health-retries 20
+    env:
+      DB_SERVER: localhost
+      DB_USER: sa
+      DB_PASSWORD: CampusLearn!2026
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 20, cache: npm }
       - run: npm ci
-      - run: npm test
-  frontend:
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: frontend
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 20 }
-      - run: npm ci
-      - run: npm run build
+      - name: Business rules (in memory)
+        run: npm test -w core
+      - name: Business rules against SQL Server
+        run: STORE=mssql npx vitest run test/core.test.js
+        working-directory: core
+      - name: API tests
+        run: npm test -w api
+      - name: Build the web app
+        run: npm run build -w web
+      - name: Start the API on SQL Server with the sample university
+        run: |
+          JWT_SECRET=ci-secret-ci-secret-ci-secret DB_DATABASE=CampusLearn nohup node api/src/server.js > api.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf http://localhost:4000/health && break; sleep 2; done
+          curl -sf http://localhost:4000/health
+      - name: End-to-end check over HTTP
+        run: node api/test/smoke.mjs http://localhost:4000
+      - name: The API also serves the web app
+        run: |
+          curl -sf http://localhost:4000/ | grep -q '<div id="root">'
+          curl -sf http://localhost:4000/some/deep/link | grep -q '<div id="root">'
+          test "$(curl -s -o /dev/null -w '%{http_code}' http://localhost:4000/api/nope)" = "404"
+      - name: API log
+        if: always()
+        run: tail -n 80 api.log || true
